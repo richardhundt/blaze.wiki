@@ -1,6 +1,6 @@
 # Compiler Internals
 
-The compiler uses a pull-based pipeline architecture based on coroutines. Each stage in the pipeline takes an object representing a compilation unit and does something with it. Each stage the passes the compilation unit to the next stage via `coroutine.yield`. There are currently the following stages in order:
+The compiler uses a pull-based pipeline architecture using coroutines. Each stage in the pipeline takes an object representing a compilation unit and does something with it, before passing it on to the next stage via `coroutine.yield`. There are currently the following stages in order:
 
 * reader - takes a path to a blaze source file and reads it
 * parser - parses the source to an AST
