@@ -22,5 +22,5 @@ class Foo {
 }
 let foo = new Foo()
 let greet = foo.greet // tear off a closure via foo:__get_greet()
-greet()               // Hello I'm a Point
+greet()               // Hello I'm a Foo
 ```
