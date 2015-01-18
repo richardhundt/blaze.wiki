@@ -15,7 +15,7 @@ To make bootstrapping easier, the compiler is written in a simple Object-Oriente
 
 During compilation, a model of the program is constructed. This model represents the universe of all compilation units which have been loaded via `import` statements, as well as the main entry point. This is needed so that static analysis can be done across the entire program without the need for separate files which describe the types and their interfaces.
 
-### Output
+## Output
 
 The resulting Lua source is a single file which decorates `package.preload` extensively with one entry for each compilation unit:
 
@@ -24,3 +24,7 @@ package.preload["./foo.blz"]=assert(loadstring("...", "=./foo.blz"))
 ```
 
 This solves the problem of needing to calculate a dependency hierarchy between compilation units to ensure that the leaves are evaluated first. The main entry point is then a call to `require` to start the application.
+
+## Source Maps
+
+Each compilation unit associates a Lua table of both line number and symbol name maps. The compiled chunks registered in `package.preload` are wrapped in `xpcall` which uses a predefined error handler which rewrites error messages and stack traces using this information.
